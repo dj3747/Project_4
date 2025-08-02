@@ -22,6 +22,9 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "mailing",
+    "users",
+    "django_countries",
 ]
 
 MIDDLEWARE = [
@@ -67,7 +70,12 @@ DATABASES = {
     }
 }
 
+AUTH_USER_MODEL = "users.CustomUser"
 
+LOGIN_URL = "/users/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/"
+AUTHENTICATION_FORM = "users.forms.CustomAuthenticationForm"  # ✅ запрет входа заблокированным
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -88,8 +96,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 
-LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+LANGUAGE_CODE = "ru-us"
+TIME_ZONE = "Europe/Moscow"
 USE_I18N = True
 USE_TZ = True
 
@@ -112,3 +120,12 @@ EMAIL_USE_SSL = True
 EMAIL_HOST_USER = 'Dj3747@yandex.ru'
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_USER")
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1", "http://localhost"]
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': os.getenv("REDIS_LOCATION"),
+    }
+}
