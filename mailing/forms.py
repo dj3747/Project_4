@@ -35,12 +35,8 @@ class MailingForm(forms.ModelForm):
             "clients",
         ]
         widgets = {
-            "start_time": forms.DateTimeInput(
-                attrs={"type": "datetime-local", "class": "form-control"}
-            ),
-            "end_time": forms.DateTimeInput(
-                attrs={"type": "datetime-local", "class": "form-control"}
-            ),
+            "start_time": forms.DateTimeInput(attrs={"type": "datetime-local", "class": "form-control"}),
+            "end_time": forms.DateTimeInput(attrs={"type": "datetime-local", "class": "form-control"}),
             "status": forms.Select(attrs={"class": "form-select"}),
             "periodicity": forms.Select(attrs={"class": "form-select"}),
             "message": forms.Select(attrs={"class": "form-select"}),

@@ -10,9 +10,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         now = timezone.now()
-        mailings = Mailing.objects.filter(
-            status="created", start_time__lte=now, end_time__gte=now
-        )
+        mailings = Mailing.objects.filter(status="created", start_time__lte=now, end_time__gte=now)
 
         for mailing in mailings:
             success = True

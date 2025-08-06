@@ -45,7 +45,6 @@ class HomePageView(TemplateView):
         return context
 
 
-
 # 📬 Сообщения
 @method_decorator(cache_control(public=True, max_age=300), name="dispatch")
 class MessageListView(LoginRequiredMixin, ListView):
@@ -109,7 +108,6 @@ class ClientListView(LoginRequiredMixin, ListView):
         return Client.objects.filter(owner=self.request.user)
 
 
-
 class ClientCreateView(CreateView):
     model = Client
     form_class = ClientForm
@@ -158,7 +156,6 @@ class ClientDeleteView(LoginRequiredMixin, DeleteView):
         return super().delete(request, *args, **kwargs)
 
 
-
 # 📤 Рассылки
 class MailingListView(LoginRequiredMixin, ListView):
     model = Mailing
@@ -169,7 +166,6 @@ class MailingListView(LoginRequiredMixin, ListView):
         if self.request.user.is_staff:
             return Mailing.objects.all().order_by("-start_time")
         return Mailing.objects.filter(owner=self.request.user).order_by("-start_time")
-
 
 
 @method_decorator(cache_control(public=True, max_age=300), name="dispatch")
@@ -197,6 +193,8 @@ class MailingUpdateView(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy("mailing:mailing-list")
 
     def get_queryset(self):
+        if self.request.user.is_superuser:
+            return Mailing.objects.all()
         return Mailing.objects.filter(owner=self.request.user)
 
     def get_form_kwargs(self):  # ✅ тоже передаём пользователя
@@ -224,6 +222,7 @@ class MailingDeleteView(LoginRequiredMixin, DeleteView):
 
 # 🚀 Ручной запуск рассылки
 from django.contrib.auth.decorators import login_required
+
 
 # 🚀 Ручной запуск рассылки
 @login_required
@@ -264,7 +263,6 @@ def send_mailing_now(request, pk):
 
     messages.success(request, "Рассылка выполнена. См. лог попыток.")
     return redirect("mailing:mailing-list")
-
 
 
 # 📄 Просмотр логов рассылки

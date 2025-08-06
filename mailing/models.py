@@ -7,9 +7,7 @@ class Client(models.Model):
     email = models.EmailField(unique=True)
     full_name = models.CharField(max_length=255)
     comment = models.TextField(blank=True)
-    owner = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="clients"
-    )
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="clients")
 
     class Meta:
         permissions = [
@@ -72,13 +70,9 @@ class Mailing(models.Model):
 
 
 class Attempt(models.Model):
-    mailing = models.ForeignKey(
-        Mailing, on_delete=models.CASCADE, related_name="attempts"
-    )
+    mailing = models.ForeignKey(Mailing, on_delete=models.CASCADE, related_name="attempts")
     time = models.DateTimeField(default=timezone.now)
-    status = models.CharField(
-        max_length=20, choices=[("success", "Успешно"), ("error", "Ошибка")]
-    )
+    status = models.CharField(max_length=20, choices=[("success", "Успешно"), ("error", "Ошибка")])
     server_response = models.TextField(blank=True, null=True)
 
     class Meta:
@@ -87,4 +81,3 @@ class Attempt(models.Model):
 
     def __str__(self):
         return f"{self.mailing} — {self.status} — {self.time.strftime('%Y-%m-%d %H:%M:%S')}"
-

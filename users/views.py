@@ -55,7 +55,7 @@ class UserProfileEditView(LoginRequiredMixin, UpdateView):
 # 👮 Список всех пользователей (только для модераторов с правом can_block_user)
 class UserListView(PermissionRequiredMixin, ListView):
     model = get_user_model()
-    template_name = "users/user_list.html"
+    template_name = "users/users_list.html"
     context_object_name = "users"
     permission_required = "users.can_block_user"
 
