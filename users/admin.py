@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+
 from .models import CustomUser
 
 
@@ -14,11 +15,7 @@ class CustomUserAdmin(UserAdmin):
     ordering = ("email",)
 
     # ✅ Добавляем поле is_blocked в форму редактирования
-    fieldsets = UserAdmin.fieldsets + (
-        (None, {"fields": ("avatar", "phone", "country", "is_blocked")}),
-    )
+    fieldsets = UserAdmin.fieldsets + ((None, {"fields": ("avatar", "phone", "country", "is_blocked")}),)
 
     # ✅ Добавляем поле is_blocked в форму создания
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        (None, {"fields": ("avatar", "phone", "country", "is_blocked")}),
-    )
+    add_fieldsets = UserAdmin.add_fieldsets + ((None, {"fields": ("avatar", "phone", "country", "is_blocked")}),)

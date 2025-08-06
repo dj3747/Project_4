@@ -1,24 +1,18 @@
+from django.conf import settings
+from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.mail import send_mail
+from django.db.models import F
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_control, cache_page, never_cache
-from django.views.generic import (
-    ListView,
-    CreateView,
-    UpdateView,
-    DeleteView,
-    DetailView,
-    TemplateView,
-)
-from django.core.mail import send_mail
-from django.contrib import messages
-from django.shortcuts import redirect, get_object_or_404
-from django.conf import settings
+from django.views.decorators.cache import cache_control, never_cache
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
-from .models import Message, Client, Mailing, Attempt
-from .forms import MessageForm, ClientForm, MailingForm
-from django.db.models import F
+from .forms import ClientForm, MailingForm, MessageForm
+from .models import Attempt, Client, Mailing, Message
 
 
 # 🏠 Главная страница со статистикой
@@ -218,10 +212,6 @@ class MailingDeleteView(LoginRequiredMixin, DeleteView):
     def delete(self, request, *args, **kwargs):
         messages.success(self.request, "Рассылка удалена.")
         return super().delete(request, *args, **kwargs)
-
-
-# 🚀 Ручной запуск рассылки
-from django.contrib.auth.decorators import login_required
 
 
 # 🚀 Ручной запуск рассылки

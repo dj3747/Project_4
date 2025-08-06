@@ -1,11 +1,13 @@
 from django.urls import path
-from .views import (
-    UserLoginView,
-    UserLogoutView,
-    UserRegisterView,
-    UserProfileView,
-    UserProfileEditView, UserListView, block_user, unblock_user,
-)
+
+from .views import (UserListView,
+                    UserLoginView,
+                    UserLogoutView,
+                    UserProfileEditView,
+                    UserProfileView,
+                    UserRegisterView,
+                    block_user,
+                    unblock_user)
 
 app_name = "users"
 

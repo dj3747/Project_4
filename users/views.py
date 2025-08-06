@@ -1,15 +1,14 @@
-from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib import messages
 from django.contrib.auth import get_user_model
-from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.views import LoginView, LogoutView
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect
-from django.views.generic import CreateView, TemplateView, UpdateView, ListView
 from django.urls import reverse_lazy
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.contrib import messages
+from django.views.generic import CreateView, ListView, TemplateView, UpdateView
 
-from .forms import CustomUserCreationForm, CustomUserChangeForm, CustomAuthenticationForm
+from .forms import CustomAuthenticationForm, CustomUserChangeForm, CustomUserCreationForm
 from .models import CustomUser
 
 
@@ -70,6 +69,7 @@ def block_user(request, pk):
         return JsonResponse({"status": "blocked"})
     messages.success(request, f"Пользователь {user.email} заблокирован.")
     return redirect("users:user-list")
+
 
 @permission_required("users.can_block_user")
 def unblock_user(request, pk):

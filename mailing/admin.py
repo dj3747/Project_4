@@ -1,7 +1,6 @@
 from django.contrib import admin
-from .models import Client, Message, Mailing
-from django.contrib import admin
-from .models import Attempt
+
+from .models import Attempt, Client, Mailing, Message
 
 
 @admin.register(Message)

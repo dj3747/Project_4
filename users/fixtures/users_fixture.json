@@ -1,0 +1,68 @@
+[
+{
+  "model": "users.customuser",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$EmhQaMszxoXuE9oAdU84Td$UGege+coSE+CmINzMziFBRrPHTLIwHFXSTau46z2ELI=",
+    "last_login": "2025-08-06T18:36:42.958Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-08-06T18:07:10.827Z",
+    "email": "admin@mail.ru",
+    "avatar": "",
+    "phone": null,
+    "country": null,
+    "is_blocked": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.customuser",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$IjD1GljKEDTMsZgn9TTjLP$WDoBsieyVDGv/x5h/J7sWvK/buUsMLbh2PJnfw/XESs=",
+    "last_login": "2025-08-06T19:15:30.060Z",
+    "is_superuser": false,
+    "username": "Oberon",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-08-06T18:16:12.244Z",
+    "email": "Oberon000@yandex.ru",
+    "avatar": "",
+    "phone": null,
+    "country": null,
+    "is_blocked": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.customuser",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$KlyLGORUJmcya1NyYvNaGv$lSLvVBaM2dsnazpKJibQQNs481ZU6vA9cbdkBcjO9Do=",
+    "last_login": "2025-08-06T18:51:00.012Z",
+    "is_superuser": false,
+    "username": "SomeUser",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-08-06T18:26:11.778Z",
+    "email": "SomeUser@mail.ru",
+    "avatar": "",
+    "phone": null,
+    "country": null,
+    "is_blocked": false,
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

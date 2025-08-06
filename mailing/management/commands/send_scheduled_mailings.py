@@ -1,8 +1,9 @@
+from django.conf import settings
+from django.core.mail import send_mail
 from django.core.management.base import BaseCommand
 from django.utils import timezone
-from django.core.mail import send_mail
-from mailing.models import Mailing, Attempt
-from django.conf import settings
+
+from mailing.models import Attempt, Mailing
 
 
 class Command(BaseCommand):

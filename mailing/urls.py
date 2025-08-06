@@ -1,24 +1,20 @@
 from django.urls import path
-from .views import (
-    # Клиенты
-    ClientListView,
-    ClientCreateView,
-    ClientUpdateView,
-    ClientDeleteView,
-    # Сообщения
-    MessageListView,
-    MessageCreateView,
-    MessageUpdateView,
-    MessageDeleteView,
-    # Рассылки
-    MailingListView,
-    MailingCreateView,
-    MailingUpdateView,
-    MailingDeleteView,
-    MailingLogView,
-    send_mailing_now,
-    force_complete_mailing,
-)
+
+from .views import (ClientCreateView,  # Клиенты; Сообщения; Рассылки
+                    ClientDeleteView,
+                    ClientListView,
+                    ClientUpdateView,
+                    MailingCreateView,
+                    MailingDeleteView,
+                    MailingListView,
+                    MailingLogView,
+                    MailingUpdateView,
+                    MessageCreateView,
+                    MessageDeleteView,
+                    MessageListView,
+                    MessageUpdateView,
+                    force_complete_mailing,
+                    send_mailing_now)
 
 app_name = "mailing"
 

@@ -1,0 +1,177 @@
+[
+{
+  "model": "mailing.client",
+  "pk": 1,
+  "fields": {
+    "email": "dj3747@yandex.ru",
+    "full_name": "Sergey Valerievich",
+    "comment": "Test mailing",
+    "owner": 2
+  }
+},
+{
+  "model": "mailing.client",
+  "pk": 2,
+  "fields": {
+    "email": "Oberon000@yandex.ru",
+    "full_name": "Oberon Oberonich",
+    "comment": "test",
+    "owner": 3
+  }
+},
+{
+  "model": "mailing.message",
+  "pk": 1,
+  "fields": {
+    "subject": "Test",
+    "body": "Test mailing",
+    "created_at": "2025-08-06T18:23:59.212Z",
+    "owner": 2
+  }
+},
+{
+  "model": "mailing.message",
+  "pk": 2,
+  "fields": {
+    "subject": "New test",
+    "body": "Test mailing",
+    "created_at": "2025-08-06T18:28:22.821Z",
+    "owner": 3
+  }
+},
+{
+  "model": "mailing.mailing",
+  "pk": 1,
+  "fields": {
+    "owner": 2,
+    "message": 1,
+    "start_time": "2025-08-06T18:40:00Z",
+    "end_time": "2025-08-06T18:41:00Z",
+    "periodicity": "monthly",
+    "status": "Завершена",
+    "clients": [
+      1
+    ]
+  }
+},
+{
+  "model": "mailing.mailing",
+  "pk": 2,
+  "fields": {
+    "owner": 3,
+    "message": 2,
+    "start_time": "2025-08-06T18:55:00Z",
+    "end_time": "2025-08-06T18:55:00Z",
+    "periodicity": "monthly",
+    "status": "running",
+    "clients": [
+      2
+    ]
+  }
+},
+{
+  "model": "mailing.mailing",
+  "pk": 3,
+  "fields": {
+    "owner": 2,
+    "message": 1,
+    "start_time": "2025-08-06T19:16:00Z",
+    "end_time": "2025-08-06T19:17:00Z",
+    "periodicity": "daily",
+    "status": "created",
+    "clients": [
+      1
+    ]
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 1,
+  "fields": {
+    "mailing": 1,
+    "time": "2025-08-06T18:36:07.977Z",
+    "status": "error",
+    "server_response": "❌ dj3747@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754505369-9amlaBUM2Sw0')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 2,
+  "fields": {
+    "mailing": 2,
+    "time": "2025-08-06T18:52:14.691Z",
+    "status": "error",
+    "server_response": "❌ Oberon000@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754506336-Fqmq9EELuqM0')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 3,
+  "fields": {
+    "mailing": 2,
+    "time": "2025-08-06T18:52:14.694Z",
+    "status": "error",
+    "server_response": "❌ Oberon000@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754506336-FqmFcgDLxSw0')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 4,
+  "fields": {
+    "mailing": 2,
+    "time": "2025-08-06T18:59:21.658Z",
+    "status": "error",
+    "server_response": "❌ Oberon000@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754506763-Mxmm2lMMqW20')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 5,
+  "fields": {
+    "mailing": 2,
+    "time": "2025-08-06T19:12:39.824Z",
+    "status": "error",
+    "server_response": "❌ Oberon000@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754507561-fCnDIX1FuiE0')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 6,
+  "fields": {
+    "mailing": 2,
+    "time": "2025-08-06T19:14:32.774Z",
+    "status": "error",
+    "server_response": "❌ Oberon000@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754507674-YEnSKY1FkuQ0')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 7,
+  "fields": {
+    "mailing": 3,
+    "time": "2025-08-06T19:16:10.228Z",
+    "status": "error",
+    "server_response": "❌ dj3747@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754507771-BGn3NNMMrOs0')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 8,
+  "fields": {
+    "mailing": 3,
+    "time": "2025-08-06T19:18:37.365Z",
+    "status": "error",
+    "server_response": "❌ dj3747@yandex.ru — ошибка: (535, b'5.7.8 Error: authentication failed: Invalid user or password! 1754507919-cIn6vRMMwiE0')\n"
+  }
+},
+{
+  "model": "mailing.attempt",
+  "pk": 9,
+  "fields": {
+    "mailing": 3,
+    "time": "2025-08-06T19:28:46.021Z",
+    "status": "success",
+    "server_response": "✅ dj3747@yandex.ru — отправлено\n"
+  }
+}
+]
